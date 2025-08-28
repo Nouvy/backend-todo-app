@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App - Gestionnaire de Tâches</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-check-circle"></i> Todo App</h1>
+            <p class="subtitle">Organisez vos tâches efficacement</p>
+        </header>
+
+        <div class="todo-form">
+            <div class="input-group">
+                <input type="text" id="todoInput" placeholder="Ajouter une nouvelle tâche..." maxlength="100">
+                <button id="addTodoBtn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Ajouter
+                </button>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number" id="totalTodos">0</span>
+                <span class="stat-label">Total</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="completedTodos">0</span>
+                <span class="stat-label">Terminées</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="pendingTodos">0</span>
+                <span class="stat-label">En cours</span>
+            </div>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Toutes</button>
+            <button class="filter-btn" data-filter="pending">En cours</button>
+            <button class="filter-btn" data-filter="completed">Terminées</button>
+        </div>
+
+        <div class="todo-list" id="todoList">
+            <!-- Les todos seront ajoutés ici dynamiquement -->
+        </div>
+
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <i class="fas fa-clipboard-list"></i>
+            <h3>Aucune tâche pour le moment</h3>
+            <p>Commencez par ajouter votre première tâche !</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
