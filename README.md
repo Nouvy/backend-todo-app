@@ -1,68 +1,131 @@
-# Backend Todo App
+# Todo App - Gestionnaire de Tâches
 
-API backend pour l'application Todo utilisant Express.js et SQLite.
+Une application moderne de gestion de tâches avec une interface utilisateur élégante et une API REST complète.
 
-## Installation
+## ✨ Fonctionnalités
 
-1. Cloner le repository
-2. Installer les dépendances :
-```bash
-npm install
+- 🎨 **Interface moderne** : Design responsive avec animations fluides
+- 📱 **Responsive** : Optimisé pour tous les appareils
+- 🔄 **CRUD complet** : Créer, lire, modifier, supprimer des tâches
+- ✅ **Gestion des états** : Marquer les tâches comme terminées
+- 🔍 **Filtrage** : Filtrer par statut (toutes, en cours, terminées)
+- 📊 **Statistiques** : Vue d'ensemble de vos tâches
+- 💾 **Persistance** : Base de données SQLite pour sauvegarder vos données
+- 🚀 **Performance** : Interface rapide et réactive
+
+## 🚀 Installation et démarrage
+
+1. **Cloner le projet**
+   ```bash
+   git clone <votre-repo>
+   cd todo-app
+   ```
+
+2. **Installer les dépendances**
+   ```bash
+   npm install
+   ```
+
+3. **Démarrer l'application**
+   ```bash
+   npm start
+   ```
+
+4. **Mode développement (avec rechargement automatique)**
+   ```bash
+   npm run dev
+   ```
+
+5. **Ouvrir dans votre navigateur**
+   ```
+   http://localhost:3001
+   ```
+
+## 🛠️ Technologies utilisées
+
+- **Backend** : Node.js, Express.js, SQLite3
+- **Frontend** : HTML5, CSS3, JavaScript ES6+
+- **Base de données** : SQLite3
+- **Icons** : Font Awesome
+- **Design** : CSS Grid, Flexbox, Animations CSS
+
+## 📱 Utilisation
+
+### Ajouter une tâche
+1. Tapez le titre de votre tâche dans le champ de saisie
+2. Cliquez sur "Ajouter" ou appuyez sur Entrée
+
+### Gérer une tâche
+- **Marquer comme terminée** : Cliquez sur la case à cocher
+- **Modifier** : Cliquez sur l'icône de modification (crayon)
+- **Supprimer** : Cliquez sur l'icône de suppression (poubelle)
+
+### Filtrer les tâches
+- **Toutes** : Affiche toutes les tâches
+- **En cours** : Affiche uniquement les tâches non terminées
+- **Terminées** : Affiche uniquement les tâches terminées
+
+## 🗄️ Structure de la base de données
+
+```sql
+CREATE TABLE todos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    completed BOOLEAN DEFAULT 0,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
 ```
 
-## Démarrage
+## 🔧 Configuration
 
-Pour démarrer le serveur :
-```bash
-node server.js
+L'application utilise les variables d'environnement suivantes :
+- `PORT` : Port du serveur (défaut : 3001)
+
+## 📁 Structure du projet
+
+```
+todo-app/
+├── public/
+│   ├── index.html      # Interface utilisateur
+│   ├── styles.css      # Styles CSS
+│   └── script.js       # Logique JavaScript
+├── server.js           # Serveur Express
+├── todos.db            # Base de données SQLite
+├── package.json        # Dépendances et scripts
+└── README.md           # Documentation
 ```
 
-Le serveur démarrera sur le port 3001 par défaut.
+## 🌟 Fonctionnalités avancées
 
-## API Endpoints
+- **Animations fluides** : Transitions CSS pour une expérience utilisateur agréable
+- **Gestion d'erreurs** : Messages d'erreur et de succès contextuels
+- **Validation** : Vérification des entrées utilisateur
+- **Responsive design** : Adaptation automatique à tous les écrans
+- **Accessibilité** : Support des raccourcis clavier et navigation intuitive
 
-### GET /api/todos
-Récupère toutes les todos
-- Réponse : Liste des todos avec leurs détails (id, title, completed, created_at)
+## 🚀 Déploiement
 
-### POST /api/todos
-Crée une nouvelle todo
-- Body : `{ "title": "Ma nouvelle todo" }`
-- Réponse : La todo créée avec son id et sa date de création
+L'application peut être déployée sur :
+- Heroku
+- Vercel
+- Netlify
+- VPS personnel
 
-### PUT /api/todos/:id
-Met à jour une todo existante
-- Body : `{ "title": "Todo modifiée", "completed": true }`
-- Réponse : La todo mise à jour
+Assurez-vous de configurer la base de données appropriée pour votre environnement de production.
 
-### DELETE /api/todos/:id
-Supprime une todo
-- Réponse : Message de confirmation
+## 🤝 Contribution
 
-### PATCH /api/todos/:id/complete
-Marque une todo comme terminée
-- Réponse : Message de confirmation
+Les contributions sont les bienvenues ! N'hésitez pas à :
+1. Fork le projet
+2. Créer une branche pour votre fonctionnalité
+3. Commiter vos changements
+4. Pousser vers la branche
+5. Ouvrir une Pull Request
 
-### PATCH /api/todos/:id/uncomplete
-Marque une todo comme non terminée
-- Réponse : Message de confirmation
+## 📄 Licence
 
-## Base de données
+Ce projet est sous licence ISC.
 
-L'application utilise SQLite comme base de données. Le fichier de base de données `todos.db` sera créé automatiquement au premier démarrage.
+---
 
-## Structure de la base de données
-
-Table `todos` :
-- `id` : INTEGER (PRIMARY KEY)
-- `title` : TEXT (NOT NULL)
-- `completed` : BOOLEAN (DEFAULT 0)
-- `created_at` : DATETIME (DEFAULT CURRENT_TIMESTAMP)
-
-## Collection Postman
-
-Un fichier de collection Postman est disponible dans le projet (`todo-api-postman-collection.json`). Pour l'utiliser :
-1. Ouvrir Postman
-2. Cliquer sur "Import"
-3. Sélectionner le fichier `todo-api-postman-collection.json`
-4. La collection sera importée avec toutes les routes configurées 
+**Développé avec ❤️ pour une gestion de tâches efficace et agréable !** 

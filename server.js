@@ -9,6 +9,7 @@ const port = process.env.PORT || 3001;
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use(express.static('public'));
 
 // Database connection
 const db = new sqlite3.Database('./todos.db', (err) => {
@@ -27,6 +28,10 @@ const db = new sqlite3.Database('./todos.db', (err) => {
 });
 
 // Routes
+app.get('/', (req, res) => {
+    res.sendFile(__dirname + '/public/index.html');
+});
+
 app.get('/api/todos', (req, res) => {
     db.all('SELECT * FROM todos ORDER BY created_at DESC', [], (err, rows) => {
         if (err) {
